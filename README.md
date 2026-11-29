@@ -49,6 +49,13 @@ dependencies to install — just open `index.html` (or serve the folder) and sta
 
 ## 🚀 Run it
 
+**Easiest:** just open the hosted version — <https://fractal-solutions.github.io/tamagotchi/>
+
+Every push to `main` deploys automatically via GitHub Actions (see `.github/workflows/pages.yml`),
+so the live site always tracks the repository.
+
+### Run it locally
+
 Because it uses ES modules and an import map, it needs to be served over HTTP
 (opening the file directly won't work in most browsers).
 
