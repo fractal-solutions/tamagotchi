@@ -1,0 +1,18 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# agent tooling artifacts
+.runemaxx/
+.sessions/
+
+# logs
+*.log
+npm-debug.log*
+
+# temp scratch
+_*.ps1
+*.tmp

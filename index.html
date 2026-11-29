@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+<title>Pixel Pet — a tiny 3D Tamagotchi</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ff9ecb'/%3E%3Ccircle cx='11' cy='14' r='2.6' fill='%23241a2e'/%3E%3Ccircle cx='21' cy='14' r='2.6' fill='%23241a2e'/%3E%3C/svg%3E" />
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<!-- floating +N labels -->
+<div id="floaters"></div>
+
+<div id="hud">
+  <!-- ===== top bar ===== -->
+  <div class="top">
+    <div class="card identity">
+      <div class="id-row">
+        <span class="pet-name" id="pet-name">Pixel</span>
+        <button class="icon-btn" data-act="name" title="Rename pet">✏️</button>
+      </div>
+      <div class="id-meta">
+        <span id="pet-stage">🥚 Egg</span>
+        <span class="dot">·</span>
+        <span id="trait" title="">🎈 Trait</span>
+        <span class="dot">·</span>
+        <span class="age" id="num-age">0s</span>
+      </div>
+      <div class="id-blurb" id="pet-blurb">Something stirs inside…</div>
+    </div>
+
+    <div class="card wallet">
+      <span class="coin-big" id="coins">25</span>
+      <span class="coin-icon">🪙</span>
+    </div>
+
+    <div class="card stats">
+      <div class="stat"><span>🍖</span><div class="bar"><div class="fill" id="bar-hunger"></div></div><span class="num" id="num-hunger">50</span></div>
+      <div class="stat"><span>😊</span><div class="bar"><div class="fill" id="bar-happy"></div></div><span class="num" id="num-happy">50</span></div>
+      <div class="stat"><span>⚡</span><div class="bar"><div class="fill" id="bar-energy"></div></div><span class="num" id="num-energy">50</span></div>
+      <div class="stat"><span>🧼</span><div class="bar"><div class="fill" id="bar-hygiene"></div></div><span class="num" id="num-hygiene">50</span></div>
+      <div class="stat"><span>❤️</span><div class="bar"><div class="fill" id="bar-health"></div></div><span class="num" id="num-health">100</span></div>
+      <div class="stat growth"><span>🌱</span><div class="bar"><div class="fill" id="bar-growth"></div></div><span class="num" id="num-growth">0%</span></div>
+    </div>
+  </div>
+
+  <!-- ===== sick banner ===== -->
+  <div id="sick-banner">
+    <span>🤒 <strong>Feeling poorly</strong> — give medicine</span>
+    <button class="banner-btn" data-act="medicine">💊 Give medicine</button>
+  </div>
+
+  <!-- ===== bottom ===== -->
+  <div id="stage">
+    <div id="food-hint"></div>
+    <div id="toast"></div>
+
+    <div id="food-menu" role="menu"></div>
+
+    <div id="buttons">
+      <button class="feed" data-act="feed"><span class="emoji">🍖</span>Feed</button>
+      <button class="pet" data-act="pet"><span class="emoji">🫶</span>Pet</button>
+      <button class="play" data-act="play"><span class="emoji">🎯</span>Play</button>
+      <button class="sleep" data-act="sleep"><span class="emoji">🌙</span>Sleep</button>
+      <button class="clean" data-act="clean"><span class="emoji">🧼</span>Clean</button>
+    </div>
+
+    <div id="bottom-bar">
+      <button class="ghost" data-act="help" title="How to play (?)">❓ Help</button>
+      <button class="ghost" id="btn-sound" data-act="sound" title="Sound on">🔊</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== help ===== -->
+<div id="help-panel">
+  <h3>How to play</h3>
+  <ul>
+    <li><strong>Keep it alive</strong> — hunger, happiness and hygiene all decay. Health drains when they hit zero.</li>
+    <li><strong>Feed</strong> costs coins and every pet has a favourite 🍰 and a hated food.</li>
+    <li><strong>Play</strong> opens the catch mini-game — hit the balls for coins, happiness and XP.</li>
+    <li><strong>Grow</strong> — earn XP <em>and</em> stay alive long enough to evolve through 6 stages.</li>
+    <li><strong>Hygiene</strong> — poop piles up when it's dirty. Filth causes sickness 🤒.</li>
+    <li><strong>Sleep</strong> restores energy fast but pauses everything else.</li>
+  </ul>
+  <p class="keys">Keys: <kbd>F</kbd> food · <kbd>1</kbd>–<kbd>6</kbd> actions · <kbd>Esc</kbd> close</p>
+  <p class="keys">Drag to orbit the pet · scroll to zoom</p>
+</div>
+
+<!-- ===== naming ===== -->
+<div id="name-dialog">
+  <div class="dlg">
+    <h2>🥚 A new pet!</h2>
+    <p>What will you name it?</p>
+    <input id="name-input" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Name" />
+    <button id="name-ok" class="feed">Start caring ✨</button>
+  </div>
+</div>
+
+<!-- ===== game over ===== -->
+<div id="gameover">
+  <div class="box">
+    <h2>😢 <span id="go-name">Your pet</span> moved on</h2>
+    <p>It lived for <strong id="go-age">0m</strong>. Keep hunger, hygiene and health above zero to live longer.</p>
+    <button data-act="reset" class="feed">✨ Hatch a new pet</button>
+  </div>
+</div>
+
+<!-- ===== mini-game ===== -->
+<div id="minigame">
+  <div class="mg-box">
+    <div class="mg-head">
+      <span>🎯 Catch the balls!</span>
+      <span class="mg-stats">
+        <span id="mg-score">0</span> pts · <span id="mg-time">20s</span>
+      </span>
+    </div>
+    <div id="mg-arena"></div>
+    <div id="mg-result"></div>
+    <div class="mg-foot">
+      <button class="ghost" data-act="mg-close">Done</button>
+    </div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
