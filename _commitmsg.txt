@@ -1,0 +1,4 @@
+Add "created by maxx" credit
+
+Show the credit in the README, under the pet's identity card in the
+HUD, and at the bottom of the help panel.

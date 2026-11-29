@@ -88,3 +88,7 @@ is migrated automatically on first load. Delete that key to start fresh.
 ## 📄 License
 
 MIT — do whatever you like with it.
+
+---
+
+**Created by Maxx** — built with [Three.js](https://threejs.org/).
