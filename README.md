@@ -91,4 +91,4 @@ MIT — do whatever you like with it.
 
 ---
 
-**Created by Maxx** — built with [Three.js](https://threejs.org/).
+**Created by [Maxx](https://github.com/fractal-solutions/runemaxx)** — built with [Three.js](https://threejs.org/).
