@@ -1,5 +1,25 @@
 # 🥚 Pixel Pet — a 3D Tamagotchi
 
+<p align="center">
+  <a href="https://github.com/fractal-solutions/runemaxx">
+    <img src="https://raw.githubusercontent.com/fractal-solutions/runemaxx/main/app/assets/maxx-icon.png" width="72" alt="Maxx logo" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/fractal-solutions/runemaxx">
+    <strong>Created by Maxx</strong>
+  </a>
+  <br />
+  <sub>A native desktop coding agent — <a href="https://github.com/fractal-solutions/runemaxx">runemaxx</a></sub>
+</p>
+
+<p align="center">
+  <code>npm install -g maxxcode</code>
+</p>
+
+---
+
 A tiny virtual pet that lives in your browser, built with **Three.js**. No build step, no
 dependencies to install — just open `index.html` (or serve the folder) and start caring.
 
